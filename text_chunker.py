@@ -1,0 +1,46 @@
+
+from pdf_processor import extract_text
+
+
+def create_chunks(pages, chunk_size=500, chunk_overlap=100):
+    chunks = []
+
+    if not 0 <= chunk_overlap < chunk_size:
+        raise ValueError("Invalid chunk size or overlap")
+
+    for page_data in pages:
+        text = page_data["text"]
+        start = 0
+
+        while start < len(text):
+            end = start + chunk_size
+
+            chunk_text = text[start:end]
+
+            chunk_data = {
+                "chunk_id": len(chunks) + 1,
+                "source": page_data["source"],
+                "page": page_data["page"],
+                "text": chunk_text
+            }
+
+            chunks.append(chunk_data)
+
+            if end >= len(text):
+                break
+
+            start = end - chunk_overlap
+
+    return chunks
+
+
+if __name__ == "__main__":
+    pages = extract_text("documents/sample.pdf")
+
+    chunks = create_chunks(pages)
+
+    print(f"Total pages: {len(pages)}")
+    print(f"Total chunks: {len(chunks)}")
+
+    print("\nFirst chunk:")
+    print(chunks[0])

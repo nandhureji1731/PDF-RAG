@@ -25,4 +25,4 @@ if __name__ == "__main__":
     result = extract_text("documents/sample.pdf")
 
     print(f"Total pages: {len(result)}")
-    print(result[1]["text"])
+    print(result[0])
