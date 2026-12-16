@@ -1,126 +1,456 @@
 [
     {
         "chunk_id": 1,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 1,
+        "text": "HUMA-01\nOFFLINE TWO-LEGGED HUMANOID ROBOT\nEngineering design and implementation guide | Revision 1.0 | October 2026\nArchitecture • mechanical design • power and wiring • commissioning • embedded firmware • offline voice \nassistant • development roadmap\nStatus: prototype concept and bench-test software. Not walking-qualified, not safety-certified.\n"
+    },
+    {
+        "chunk_id": 2,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 2,
+        "text": "1. Executive overview\nHUMA-01 is a proposed 30–40 cm, ten-degree-of-freedom (10-DOF) biped robot. An ESP32 supervises ten servo \njoints through a PCA9685; a Raspberry Pi 5 processes offline speech and (in later stages) local language models \nand camera input. The first software release supports controlled poses under external support, not untethered \nwalking.\n2. Scope and realistic capability\nFunction\nStage\nImportant limit\nServo poses and telemetry\nStarter implementation\nRequires joint and IMU c"
+    },
+    {
+        "chunk_id": 3,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 2,
+        "text": "tion\nStage\nImportant limit\nServo poses and telemetry\nStarter implementation\nRequires joint and IMU calibration\nOffline voice command \nrecognition\nStarter implementation\nPush-to-talk; downloaded model \nrequired\nOffline spoken responses\nStarter implementation\neSpeak NG output\nBiped walking\nResearch/development\nNot implemented as a stable gait\nObject detection/navigation\nLater extension\nNeeds camera, localization, \nplanning\nGrasping / household tasks\nLater extension\nRequires arms and gripper, \ncoll"
+    },
+    {
+        "chunk_id": 4,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 2,
+        "text": " localization, \nplanning\nGrasping / household tasks\nLater extension\nRequires arms and gripper, \ncollision and load testing\n3. Overall architecture\nMicrophone \n Raspberry Pi 5 (Vosk speech recognition \n restricted task routing \n offline voice synthesis) \n USB \n→\n→\n→\n→\nserial \n ESP32 (command parser, IMU tilt guard, heartbeat watchdog, rate limiting) \n PCA9685 \n joint servos. \n→\n→\n→\nSensor: MPU6050 IMU over shared I2C. A separate fused regulated supply powers servo V+; a separate compatible \nsuppl"
+    },
+    {
+        "chunk_id": 5,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 2,
+        "text": "IMU over shared I2C. A separate fused regulated supply powers servo V+; a separate compatible \nsupply powers the Raspberry Pi.\n4. Mechanical plan\n\n10 DOF: left hip roll/pitch, knee pitch, ankle pitch/roll; same five joints on right leg.\n\nInitial dimensional targets: thigh ~100 mm, shin ~100 mm, foot ~100 × 70 mm, overall height 300–400 mm. \nThese are placeholders, not validated CAD dimensions.\n\nUse rigid bearings/brackets and check mechanical clearances through the complete commanded range; k"
+    },
+    {
+        "chunk_id": 6,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 2,
+        "text": "\nUse rigid bearings/brackets and check mechanical clearances through the complete commanded range; keep \nheavy electronics low.\n\nUse a rigid overhead support/tether with no loose fabric near joints for every early posture and movement \ntest.\n\nBefore purchase, calculate static and dynamic joint torque for the actual frame, servo lever arms and masses; \ninclude dynamic and shock-load margins.\n5. Hardware bill of materials\nItem\nQty\nRole\nRaspberry Pi 5 (8 GB preferred)\n1\nOffline processing\nESP32 D"
+    },
+    {
+        "chunk_id": 7,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 2,
+        "text": "ardware bill of materials\nItem\nQty\nRole\nRaspberry Pi 5 (8 GB preferred)\n1\nOffline processing\nESP32 DevKit\n1\nDeterministic motor command \nhandler\n"
+    },
+    {
+        "chunk_id": 8,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 3,
+        "text": "PCA9685 PWM board\n1\n10 servo PWM channels\nMetal gear servos (load-rated)\n10\nLeg joints\nMPU6050-compatible 3.3 V IMU\n1\nTilt measurement\nFrame, brackets, shafts, bearings \nand feet\nSet\nStructure\nUSB microphone and compatible \nspeaker\n1 each\nVoice I/O\nCamera module\nOptional\nFuture vision\nRegulated, fused servo supply\n1\nSeparate V+ rail; size to peak loads\nPi 5 compatible USB-C supply\n1\nMain processor\nPhysical motor power stop, wire, \nconnector kit\nSet\nSafe commissioning\nDo not assume small microser"
+    },
+    {
+        "chunk_id": 9,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 3,
+        "text": "\nPhysical motor power stop, wire, \nconnector kit\nSet\nSafe commissioning\nDo not assume small microservos can support the upper body. Supplier torque figures can be optimistic. A \ncomplete mechanical load calculation is mandatory before procurement.\n6. Electrical connections\nSource\nDestination\nNotes\nESP32 GPIO21\nPCA9685 SDA + IMU SDA\nShared 3.3 V I2C\nESP32 GPIO22\nPCA9685 SCL + IMU SCL\nShared 3.3 V I2C\nESP32 3V3\nPCA9685 VCC + compatible IMU \nVCC\nLogic only; verify module\nESP32 GND\nPCA9685 GND + IMU"
+    },
+    {
+        "chunk_id": 10,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 3,
+        "text": "2C\nESP32 3V3\nPCA9685 VCC + compatible IMU \nVCC\nLogic only; verify module\nESP32 GND\nPCA9685 GND + IMU GND\nCommon reference\nRegulated servo supply +\nPCA9685 V+\nNever connect to 3V3\nRegulated servo supply −\nPCA9685 GND\nCommon reference\nPi 5 USB\nESP32 USB\nSerial transport and separate \npower arrangement\nPCA9685 channel\nMechanical axis\n0\nLeft hip roll\n1\nLeft hip pitch\n2\nLeft knee pitch\n3\nLeft ankle pitch\n4\nLeft ankle roll\n5\nRight hip roll\n6\nRight hip pitch\n7\nRight knee pitch\n8\nRight ankle pitch\n9\nRig"
+    },
+    {
+        "chunk_id": 11,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 3,
+        "text": "ch\n4\nLeft ankle roll\n5\nRight hip roll\n6\nRight hip pitch\n7\nRight knee pitch\n8\nRight ankle pitch\n9\nRight ankle roll\nUse an independent motor-power emergency cutoff and correctly rated fuse. Software ESTOP disables PWM but \ncannot reliably support robot weight. Disconnecting servo torque may cause the robot to collapse. Check capacitor \nsizing, transient current, cable heating, grounding and reverse polarity before powering.\n"
+    },
+    {
+        "chunk_id": 12,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 4,
+        "text": "7. Software stack and offline operation\n\nESP32: Arduino core, Adafruit PWM Servo Driver, Adafruit MPU6050 and dependencies.\n\nRaspberry Pi OS 64-bit: Python 3 virtual environment, Vosk (offline STT), sounddevice, pyserial, eSpeak NG \n(offline TTS).\n\nDownload model packages once during setup; they then run locally with Wi-Fi disabled.\n\nLocal language models (optional later): llama.cpp with a small quantized model that fits measured memory \nand latency constraints.\n\nNatural-language output mus"
+    },
+    {
+        "chunk_id": 13,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 4,
+        "text": "ll quantized model that fits measured memory \nand latency constraints.\n\nNatural-language output must never be treated as arbitrary servo control instructions; use explicit allowlisted \ntask actions.\n8. Commissioning and calibration procedure\n1. Power off the servo rail; inspect polarity, rated wire, fuses and the mechanical emergency cutoff.\n2. Test I2C with servos unpowered; confirm actual device addresses.\n3. Disengage joints and command midpoint PWM channel by channel while supported.\n4. Mea"
+    },
+    {
+        "chunk_id": 14,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 4,
+        "text": "e addresses.\n3. Disengage joints and command midpoint PWM channel by channel while supported.\n4. Measure each mechanical neutral and safe minimum/maximum angle; revise trim, sign, center and limits in \nfirmware.\n5. Install IMU rigidly, determine axis orientation and sensor offsets; compare upright and tilted readings.\n6. Load bench firmware; verify that power-on starts DISARMED and that no servo moves before deliberate \narming.\n7. Manually arm only with the robot physically supported; test neutr"
+    },
+    {
+        "chunk_id": 15,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 4,
+        "text": "oves before deliberate \narming.\n7. Manually arm only with the robot physically supported; test neutral pose and small bounded motions.\n8. Test fault paths: communication timeout, excessive tilt, sensor missing, physical cutoff.\n9. Check motor current and temperature at each pose. If there is binding or overheating, disable power and \ninvestigate.\n10. Develop force/foot-contact sensing and stable center-of-mass shifts before any walking experiment.\n9. Bench firmware operational commands\nCommand\nB"
+    },
+    {
+        "chunk_id": 16,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 4,
+        "text": "enter-of-mass shifts before any walking experiment.\n9. Bench firmware operational commands\nCommand\nBehavior\nSTATUS\nReports FAULT, ARMED or DISARMED\nARM\nEnables servo pose controller if upright IMU and no \nfault; supported test only\nPING\nRefreshes watchdog while armed\nSTAND / STOP\nRequests calibrated neutral pose\nCROUCH\nRequests small nominal pose; mechanical signs must \nbe verified\nDISARM\nDisables PWM outputs\nESTOP\nLatches fault and disables PWM; use physical power \nstop for emergency\nWatchdog r"
+    },
+    {
+        "chunk_id": 17,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 4,
+        "text": " PWM outputs\nESTOP\nLatches fault and disables PWM; use physical power \nstop for emergency\nWatchdog requires continuous PING when armed, typically from a dedicated high-priority process. The initial \noffline assistant does NOT arm the robot, and therefore does not have to maintain motor power. The firmware \n"
+    },
+    {
+        "chunk_id": 18,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 5,
+        "text": "does not provide a fault-reset command by design: inspect the hardware, remove motor power and reset \ncontroller after addressing the fault.\n10. Offline assistant installation\n1) Install Raspberry Pi OS 64-bit; install espeak-ng, portaudio19-dev, python3-venv. 2) Create ~/huma01 and a \nPython virtual environment. 3) pip install -r requirements.txt. 4) Download a Vosk language model into \n~/huma01/models/english. 5) Identify the serial port through /dev/serial/by-id if available. 6) Edit PORT in "
+    },
+    {
+        "chunk_id": 19,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 5,
+        "text": "models/english. 5) Identify the serial port through /dev/serial/by-id if available. 6) Edit PORT in \nassistant.py. 7) Test microphone/speaker without connecting motor power. 8) Start assistant.py and speak when \nprompted.\nExample: sudo apt install -y espeak-ng portaudio19-dev python3-venv; python3 -m venv .venv; source \n.venv/bin/activate; pip install -r requirements.txt; python assistant.py\nThe assistant intentionally does not accept voice ARM and does not implement walking. Motor command \nackn"
+    },
+    {
+        "chunk_id": 20,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 5,
+        "text": "ssistant intentionally does not accept voice ARM and does not implement walking. Motor command \nacknowledgments are printed rather than assumed. Push-to-talk reduces feedback between microphone and \nspeaker but is not a hardware safety control.\n11. Test and acceptance checklist\nTest\nExpected result\nBoot with motor supply isolated\nNo unexpected movement\nMissing IMU\nFault state, no arming\nTilt above configured threshold\nPWM disabled; robot safely supported\nHeartbeat timeout\nPWM disabled and fault "
+    },
+    {
+        "chunk_id": 21,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 5,
+        "text": " configured threshold\nPWM disabled; robot safely supported\nHeartbeat timeout\nPWM disabled and fault latched\nVoice: “hello”\nOffline spoken greeting\nVoice: “status”\nController query and response printed\nVoice: “emergency stop”\nESTOP command sent; physical cutoff separately \nchecked\nIntentional invalid serial command\nERR response; no unexpected motion\n12. Walking system to develop next\nA true biped requires trajectory generation, leg inverse kinematics, foot contact/force sensing, center-of-mass an"
+    },
+    {
+        "chunk_id": 22,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 5,
+        "text": "equires trajectory generation, leg inverse kinematics, foot contact/force sensing, center-of-mass and \nzero-moment-point or capture-point reasoning, IMU sensor fusion, collision checking, and feedback control. Work \nfrom a dynamics simulation and supported experimental steps toward verified walking. No universal joint-angle \nsequence is guaranteed to walk on an arbitrary 10-DOF frame.\n13. Project roadmap\nPhase\nFocus\nEvidence of completion\n1 – Mechanical/electrical\nFrame, actuator selection, powe"
+    },
+    {
+        "chunk_id": 23,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 5,
+        "text": "roadmap\nPhase\nFocus\nEvidence of completion\n1 – Mechanical/electrical\nFrame, actuator selection, power\nTorque budget, drawings, wiring \nchecks\n2 – Servo commissioning\nSafe positions, IMU alignment\nRepeatable supported static poses\n3 – Gait research\nIK, force sensors, supported steps\nLogged and repeatable supported \n"
+    },
+    {
+        "chunk_id": 24,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 6,
+        "text": "transitions\n4 – Offline voice\nVosk, TTS, serial bridge\nOffline command tests\n5 – AI and camera\nSmall local language model + \nperception\nMeasured latency, restricted \nactions\n6 – Manipulation\nArms, grasping, planning\nMeasured loads, collision/fall tests\n14. Important engineering limitations\n\nNo fully autonomous walking code or printable CAD model is supplied, because mass, actuator torque, \nlinkage lengths and foot contact behavior must be validated first.\n\nThe starter controller does not estab"
+    },
+    {
+        "chunk_id": 25,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 6,
+        "text": "e lengths and foot contact behavior must be validated first.\n\nThe starter controller does not establish electrical safety, fail-operational holding torque, or clinical/industrial \ndevice reliability.\n\nChanging PWM limits, watchdogs or a software flag cannot alone make an unsupported biped stable.\n\nOffline means no cloud API at runtime; software and model installation may need internet initially.\n\nA small local language model cannot substitute for deterministic collision checking or movement "
+    },
+    {
+        "chunk_id": 26,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 6,
+        "text": ".\n\nA small local language model cannot substitute for deterministic collision checking or movement safety.\n15. References and further reading\nAdafruit PCA9685 guide: https://learn.adafruit.com/16-channel-pwm-servo-driver\nRaspberry Pi documentation: https://www.raspberrypi.com/documentation/\nVosk models: https://alphacephei.com/vosk/models\nPiper TTS: https://github.com/OHF-Voice/piper1-gpl\nllama.cpp: https://github.com/ggml-org/llama.cpp\nROS 2 documentation: https://docs.ros.org/\n"
+    },
+    {
+        "chunk_id": 27,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 7,
+        "text": "Appendix A — ESP32 firmware (complete)\nhuma01_firmware.ino\nComplete source file (87 lines). The same editable file is included in the source ZIP.\n// HUMA-01 ESP32 10-DOF servo bench controller (NOT walking-qualified).\n// Uses Adafruit PWM Servo Driver and Adafruit MPU6050 libraries.\n#include <Arduino.h>\n#include <Wire.h>\n#include <Adafruit_PWMServoDriver.h>\n#include <Adafruit_MPU6050.h>\n#include <Adafruit_Sensor.h>\n#include <math.h>\n \nAdafruit_PWMServoDriver pwm(0x40);\nAdafruit_MPU6050 imu;\ncons"
+    },
+    {
+        "chunk_id": 28,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 7,
+        "text": "Adafruit_Sensor.h>\n#include <math.h>\n \nAdafruit_PWMServoDriver pwm(0x40);\nAdafruit_MPU6050 imu;\nconstexpr int N=10;\nconstexpr unsigned long WATCHDOG_MS=1800;\nconstexpr unsigned long TICK_MS=20;\nconstexpr float MAX_STEP_DEG=0.5f;\nconstexpr float MAX_TILT_DEG=18.0f;\n \n// Channels 0-4: left hip roll/pitch, knee, ankle pitch/roll.\n// Channels 5-9: corresponding right leg joints.\nfloat trim[N]={0,0,0,0,0,0,0,0,0,0};\nint direction[N]={1,1,1,1,1,1,1,1,1,1};\nfloat center[N]={90,90,90,90,90,90,90,90,90,9"
+    },
+    {
+        "chunk_id": 29,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 7,
+        "text": ",0,0,0,0,0,0};\nint direction[N]={1,1,1,1,1,1,1,1,1,1};\nfloat center[N]={90,90,90,90,90,90,90,90,90,90};\nfloat minDeg[N]={75,75,75,75,75,75,75,75,75,75};\nfloat maxDeg[N]={105,105,105,105,105,105,105,105,105,105};\nfloat actual[N]={0};\nfloat target[N]={0};\nbool armed=false, fault=false, imuPresent=false;\nunsigned long lastPing=0,lastTick=0;\n \nvoid off(){for(int i=0;i<N;i++) pwm.setPWM(i,0,4096);}\nvoid setServo(int i,float logical){\n  float physical=constrain(center[i]+trim[i]+direction[i]*logical,m"
+    },
+    {
+        "chunk_id": 30,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 7,
+        "text": "d setServo(int i,float logical){\n  float physical=constrain(center[i]+trim[i]+direction[i]*logical,minDeg[i],maxDeg[i]);\n  int pulse=map((int)roundf(physical),0,180,1000,2000);\n  pwm.writeMicroseconds(i,pulse);\n}\nvoid neutral(){for(int i=0;i<N;i++)target[i]=0;}\nvoid halt(const char *cause){armed=false;fault=true;off();Serial.print(\"FAULT:\");Serial.println(cause);}\nbool tiltUnsafe(){\n  if(!imuPresent)return true;\n  sensors_event_t a,g,t; imu.getEvent(&a,&g,&t);\n  float tilt=atan2f(sqrtf(a.acceler"
+    },
+    {
+        "chunk_id": 31,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 7,
+        "text": "nt)return true;\n  sensors_event_t a,g,t; imu.getEvent(&a,&g,&t);\n  float tilt=atan2f(sqrtf(a.acceleration.x*a.acceleration.x+a.acceleration.y*a.acceleration.y),a.acceleration.z)*180.0f/PI;\n  return !isfinite(tilt)||tilt>MAX_TILT_DEG;\n}\nvoid command(String c){\n  c.trim();c.toUpperCase();\n  if(c==\"ESTOP\"){halt(\"ESTOP\");return;}\n  if(c==\"DISARM\"){armed=false;off();Serial.println(\"OK:DISARMED\");return;}\n  if(c==\"STATUS\"){\n    Serial.println(fault?\"STATE:FAULT\":armed?\"STATE:ARMED\":\"STATE:DISARMED\");r"
+    },
+    {
+        "chunk_id": 32,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 7,
+        "text": ";}\n  if(c==\"STATUS\"){\n    Serial.println(fault?\"STATE:FAULT\":armed?\"STATE:ARMED\":\"STATE:DISARMED\");return;\n  }\n  if(c==\"ARM\"){\n    if(fault||tiltUnsafe()){Serial.println(\"ERR:UNSAFE\");return;}\n    for(int i=0;i<N;i++)actual[i]=0;\n    neutral();lastPing=millis();armed=true;Serial.println(\"OK:ARMED\");return;\n  }\n  if(!armed||fault){Serial.println(\"ERR:NOT_ARMED\");return;}\n  if(c==\"PING\"){lastPing=millis();Serial.println(\"OK:PONG\");return;}\n  if(c==\"STOP\"||c==\"STAND\"){neutral();Serial.println(\"OK:S"
+    },
+    {
+        "chunk_id": 33,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 7,
+        "text": "llis();Serial.println(\"OK:PONG\");return;}\n  if(c==\"STOP\"||c==\"STAND\"){neutral();Serial.println(\"OK:STAND_REQUESTED\");return;}\n  if(c==\"CROUCH\"){\n"
+    },
+    {
+        "chunk_id": 34,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 8,
+        "text": "    // Small illustrative pose only; MUST calibrate joint signs first.\n    float q[N]={0,3,-6,3,0, 0,-3,6,-3,0};\n    for(int i=0;i<N;i++)target[i]=q[i];\n    Serial.println(\"OK:CROUCH_REQUESTED\");return;\n  }\n  Serial.println(\"ERR:UNKNOWN_COMMAND\");\n}\nvoid setup(){\n  Serial.begin(115200);Serial.setTimeout(15);\n  Wire.begin(21,22);pwm.begin();pwm.setPWMFreq(50);off();\n  imuPresent=imu.begin();\n  if(!imuPresent){fault=true;Serial.println(\"FAULT:IMU_NOT_FOUND\");}\n  else {imu.setAccelerometerRange(MPU"
+    },
+    {
+        "chunk_id": 35,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 8,
+        "text": "imuPresent){fault=true;Serial.println(\"FAULT:IMU_NOT_FOUND\");}\n  else {imu.setAccelerometerRange(MPU6050_RANGE_4_G);imu.setGyroRange(MPU6050_RANGE_500_DEG);}\n  neutral();Serial.println(\"HUMA01:READY_DISARMED\");\n}\nvoid loop(){\n  if(Serial.available())command(Serial.readStringUntil('\\n'));\n  if(!armed)return;\n  unsigned long now=millis();\n  if(now-lastPing>WATCHDOG_MS){halt(\"HEARTBEAT_TIMEOUT\");return;}\n  if(now-lastTick<TICK_MS)return;\n  lastTick=now;\n  if(tiltUnsafe()){halt(\"TILT\");return;}\n  fo"
+    },
+    {
+        "chunk_id": 36,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 8,
+        "text": "rn;}\n  if(now-lastTick<TICK_MS)return;\n  lastTick=now;\n  if(tiltUnsafe()){halt(\"TILT\");return;}\n  for(int i=0;i<N;i++){\n    actual[i]+=constrain(target[i]-actual[i],-MAX_STEP_DEG,MAX_STEP_DEG);\n    setServo(i,actual[i]);\n  }\n}\n"
+    },
+    {
+        "chunk_id": 37,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 9,
+        "text": "Appendix B — Offline Python assistant (complete)\nassistant.py\nComplete source file (75 lines). The same editable file is included in the source ZIP.\n\"\"\"HUMA-01 offline push-to-talk assistant; requires local Vosk model.\n \nThis intentionally does NOT arm or command walking. A person must arm the\nESP32 manually using a separate supported commissioning procedure.\n\"\"\"\nimport json\nimport subprocess\nfrom pathlib import Path\nimport serial\nimport sounddevice as sd\nfrom vosk import Model, KaldiRecognizer\n"
+    },
+    {
+        "chunk_id": 38,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 9,
+        "text": " pathlib import Path\nimport serial\nimport sounddevice as sd\nfrom vosk import Model, KaldiRecognizer\n \nMODEL_PATH = Path.home() / 'huma01/models/english'\nPORT = '/dev/ttyUSB0'  # replace with /dev/serial/by-id/... if available\nRATE = 16000\n \nCOMMANDS = {\n    'emergency stop': ('ESTOP', 'Motor commands have been disabled.'),\n    'disarm': ('DISARM', 'Motors disarmed.'),\n    'stop': ('STOP', 'Stopping requested.'),\n    'status': ('STATUS', 'Requesting controller status.'),\n}\n \ndef speak(message):\n "
+    },
+    {
+        "chunk_id": 39,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 9,
+        "text": "g requested.'),\n    'status': ('STATUS', 'Requesting controller status.'),\n}\n \ndef speak(message):\n    print('HUMA:', message)\n    subprocess.run(['espeak-ng', '-s', '140', message], timeout=20, check=False)\n \ndef recognize_once(recognizer):\n    # Push-to-talk via keyboard avoids audio output being interpreted as speech.\n    input('\\nPress Enter to listen for one utterance...')\n    recognizer.Reset()\n    with sd.RawInputStream(samplerate=RATE, blocksize=4000,\n                           dtype='in"
+    },
+    {
+        "chunk_id": 40,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 9,
+        "text": "t()\n    with sd.RawInputStream(samplerate=RATE, blocksize=4000,\n                           dtype='int16', channels=1) as mic:\n        for _ in range(32):  # up to ~8 seconds\n            data, overflow = mic.read(4000)\n            if overflow:\n                print('Audio overflow')\n            if recognizer.AcceptWaveform(bytes(data)):\n                result = json.loads(recognizer.Result())\n                if result.get('text', '').strip():\n                    return result['text'].lower().stri"
+    },
+    {
+        "chunk_id": 41,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 9,
+        "text": "           if result.get('text', '').strip():\n                    return result['text'].lower().strip()\n    return json.loads(recognizer.FinalResult()).get('text', '').lower().strip()\n \ndef choose(text):\n    for phrase, action in COMMANDS.items():\n        if phrase in text:\n            return action\n    if 'hello' in text or 'your name' in text:\n        return (None, 'Hello, I am Huma zero one.')\n    return (None, 'That action is not programmed yet.')\n \ndef main():\n    if not MODEL_PATH.exists()"
+    },
+    {
+        "chunk_id": 42,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 9,
+        "text": "    return (None, 'That action is not programmed yet.')\n \ndef main():\n    if not MODEL_PATH.exists():\n        raise SystemExit(f'Missing offline Vosk model: {MODEL_PATH}')\n    model = Model(str(MODEL_PATH))\n    recognizer = KaldiRecognizer(model, RATE)\n    with serial.Serial(PORT, 115200, timeout=0.3, write_timeout=1) as robot:\n"
+    },
+    {
+        "chunk_id": 43,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 10,
+        "text": "        speak('Huma zero one is ready.')\n        while True:\n            try:\n                text = recognize_once(recognizer)\n                print('HEARD:', text)\n                cmd, reply = choose(text)\n                if cmd:\n                    robot.write((cmd + '\\n').encode('ascii'))\n                    robot.flush()\n                    response = robot.readline().decode(errors='replace').strip()\n                    print('CONTROLLER:', response or '(no response)')\n                speak"
+    },
+    {
+        "chunk_id": 44,
+        "source": "HUMA01_Complete_Robot_Documentation.pdf",
+        "page": 10,
+        "text": ".strip()\n                    print('CONTROLLER:', response or '(no response)')\n                speak(reply)\n            except KeyboardInterrupt:\n                robot.write(b'DISARM\\n')\n                break\n \nif __name__ == '__main__':\n    main()\n"
+    },
+    {
+        "chunk_id": 45,
+        "source": "Nandhu_Reji.pdf",
+        "page": 1,
+        "text": "NANDHU REJI\nSoftware Engineer | C/C++ | Qt/QML | Python\n# nandhureji61@gmail.com\n +91 7994378203\n+ Kottayam, Kerala, India\nï linkedin.com/in/nandhu-reji\n§ github.com/nandhureji1731\nProfessional Summary\nSoftware Engineer with hands-on experience in C, C++, Qt 6, QML, and Python, currently developing medical diagnostic analyzer\nsoftware at Ubio Biotechnology Systems. Experienced in desktop application development, instrument integration, backend\ndevelopment, database management, and software debu"
+    },
+    {
+        "chunk_id": 46,
+        "source": "Nandhu_Reji.pdf",
+        "page": 1,
+        "text": "ion development, instrument integration, backend\ndevelopment, database management, and software debugging. Strong foundation in computer science, full-stack development, and\nartificial intelligence.\nProfessional Experience\nUbio Biotechnology Systems Pvt. Ltd.\nSoftware Engineer\nNov 2026 – Present\n• Develop and maintain OPTIMUS, a Qt 6/QML-based desktop application for medical diagnostic analyzers.\n• Implement instrument control interfaces and integrate C/C++ backend functionality with Qt/QML.\n• D"
+    },
+    {
+        "chunk_id": 47,
+        "source": "Nandhu_Reji.pdf",
+        "page": 1,
+        "text": "• Implement instrument control interfaces and integrate C/C++ backend functionality with Qt/QML.\n• Develop modular and reusable software components to improve maintainability and application consistency.\n• Troubleshoot software issues and validate application functionality to improve system reliability.\n• Implement instrument workflows and hardware-software integration.\nSoftware Trainee (Internship)\nJul 2026 – Nov 2026\n• Developed instrument interfaces and navigation workflows using Qt Quick and"
+    },
+    {
+        "chunk_id": 48,
+        "source": "Nandhu_Reji.pdf",
+        "page": 1,
+        "text": "p)\nJul 2026 – Nov 2026\n• Developed instrument interfaces and navigation workflows using Qt Quick and QML.\n• Contributed to integrating frontend components with C backend functionality.\n• Implemented SQLite-based local data management and user authentication workflows.\n• Supported application debugging and interface improvements.\nInfosys Springboard – AI/ML Intern\nSep 2025 – Nov 2025\n• Worked on an AI/ML-based oil spill detection project using satellite imagery, Python, and TensorFlow.\n• Applied "
+    },
+    {
+        "chunk_id": 49,
+        "source": "Nandhu_Reji.pdf",
+        "page": 1,
+        "text": " AI/ML-based oil spill detection project using satellite imagery, Python, and TensorFlow.\n• Applied CNN and U-Net architectures with image preprocessing techniques for satellite image segmentation.\nTechnical Skills\n• Programming Languages: C, C++, Python, Java, JavaScript\n• UI & Frontend: Qt 6, QML, Qt Quick, HTML, CSS, React.js, Responsive UI Design\n• Backend Development: C, Django, Flask, REST APIs\n• Databases: SQLite, MySQL, MongoDB\n• AI/ML: TensorFlow, Scikit-learn, U-Net, CNN, NumPy, Pandas"
+    },
+    {
+        "chunk_id": 50,
+        "source": "Nandhu_Reji.pdf",
+        "page": 1,
+        "text": "PIs\n• Databases: SQLite, MySQL, MongoDB\n• AI/ML: TensorFlow, Scikit-learn, U-Net, CNN, NumPy, Pandas\n• Generative AI: Retrieval-Augmented Generation (RAG), LLM Integration, Gemini API, FAISS, Sentence Transformers, Vector\nEmbeddings, Semantic Search, Text Chunking, Cosine Similarity, Prompt Engineering.\n• Developer Tools: Git, GitHub, CMake, VS Code, Qt Creator\n• Core CS: Data Structures & Algorithms, OOP, Operating Systems, Computer Networks, DBMS\n• Software Engineering: SDLC, Debugging, Softwa"
+    },
+    {
+        "chunk_id": 51,
+        "source": "Nandhu_Reji.pdf",
+        "page": 1,
+        "text": "hms, OOP, Operating Systems, Computer Networks, DBMS\n• Software Engineering: SDLC, Debugging, Software Testing Basics, Agile Methodologies\n• Soft Skills: Problem Solving, Leadership, Team Collaboration, Communication\nProjects\nOil Spill Detection Using Deep Learning\nAI/ML Project\n• Developed a satellite image-based oil spill detection solution using CNN and U-Net architectures.\n• Worked on image preprocessing, segmentation, model validation, and optimization.\n• Technologies: Python, TensorFlow, C"
+    },
+    {
+        "chunk_id": 52,
+        "source": "Nandhu_Reji.pdf",
+        "page": 1,
+        "text": "eprocessing, segmentation, model validation, and optimization.\n• Technologies: Python, TensorFlow, CNN, U-Net, NumPy, Pandas\nWeb-Based Smart Distribution Transformer Condition Monitoring and Reporting System\nFinal Year Project\n• Developed a web-based platform to monitor simulated transformer conditions and visualize operating parameters.\n• Built an interactive dashboard for transformer status monitoring, condition tracking, and reporting.\n• Technologies: React.js, Python, Flask, MongoDB, REST AP"
+    },
+    {
+        "chunk_id": 53,
+        "source": "Nandhu_Reji.pdf",
+        "page": 1,
+        "text": "toring, condition tracking, and reporting.\n• Technologies: React.js, Python, Flask, MongoDB, REST APIs\nBus Budget Management System\nMini Project\n• Built a full-stack application for student bus pass approvals, fee management, and route tracking.\n• Implemented authentication, payment workflows, notifications, and Google Maps integration.\n• Technologies: React.js, Django, MySQL, Google Maps API\nEducation\nB.Tech in Computer Science Engineering\n2022 – 2026\nCollege of Engineering Poonjar, Kerala, Ind"
+    },
+    {
+        "chunk_id": 54,
+        "source": "Nandhu_Reji.pdf",
+        "page": 1,
+        "text": "ation\nB.Tech in Computer Science Engineering\n2022 – 2026\nCollege of Engineering Poonjar, Kerala, India\nLeadership & Organizations\nIEEE ComSoc Student Branch, College of Engineering Poonjar – Chair\n2025 – 2026\n• Led student activities, technical programs, workshops, and student initiatives.\n• Organized Synergy’25, an inter-college technical event involving approximately 140 participants, managing planning, team\ncoordination, and execution.\nIEEE ComSoc Kerala Chapter – Video Editor\n2025 – 2026\nCre"
+    },
+    {
+        "chunk_id": 55,
+        "source": "Nandhu_Reji.pdf",
+        "page": 1,
+        "text": "lanning, team\ncoordination, and execution.\nIEEE ComSoc Kerala Chapter – Video Editor\n2025 – 2026\nCreated and edited video content for the Student Leadership Team.\nCollege of Engineering Poonjar Media Team – Co-Founder\n2024 – 2026\n"
+    },
+    {
+        "chunk_id": 56,
         "source": "sample.pdf",
         "page": 1,
         "text": "Optimus Qt/QML – Chat History & New-Chat Handoff\nPurpose: carry the relevant project context from the previous ChatGPT conversation into a new chat. This document\nsummarizes the user's requirements, UI decisions, debugging history, and the latest pending issue.\n1. Project Context\n• Project: OPTIMUS, a professional medical-instrument UI built with Qt/QML and C/C++ backend.\n• Target display ratio: 218 mm × 136 mm. The user changed Main.qml to this size so pages can be reviewed on a laptop.\n• UI re"
     },
     {
-        "chunk_id": 2,
+        "chunk_id": 57,
         "source": "sample.pdf",
         "page": 1,
         "text": "18 mm × 136 mm. The user changed Main.qml to this size so pages can be reviewed on a laptop.\n• UI requirement: The final UI will run on the medical instrument, so it must look professional, clean, compact, user-friendly, and\nsuitable for a medical device.\n• Important development preference: When updating a QML page, preserve the existing logic, signals, navigation, controls,\nand functionality unless explicitly asked to change them.\n• Code preference: User frequently asks for the complete updated"
     },
     {
-        "chunk_id": 3,
+        "chunk_id": 58,
         "source": "sample.pdf",
         "page": 1,
         "text": "ss explicitly asked to change them.\n• Code preference: User frequently asks for the complete updated QML file, not only snippets.\n2. Repeated Layout Requirements\n• Pages must fit the 218 mm × 136 mm display without right-side or bottom clipping.\n• Reduce oversized headings, text, margins, card padding, fixed widths, and unnecessary whitespace where required.\n• Keep pages vertically scrollable when content exceeds the viewport.\n• The vertical scrollbar should appear at the far-right edge as an ov"
     },
     {
-        "chunk_id": 4,
+        "chunk_id": 59,
         "source": "sample.pdf",
         "page": 1,
         "text": " content exceeds the viewport.\n• The vertical scrollbar should appear at the far-right edge as an overlay and should not steal content width.\n• Avoid horizontal overflow and nested/overlapping containers.\n• Buttons and labels must be properly aligned and balanced.\n• The interface should look like a professional medical instrument rather than a generic desktop application.\n3. QC Workflow History\nThe QC workflow consists of five steps and is owned by QCPage.qml:\nStep\nPage\n1\nQCModulePage.qml\n2\nQCMa"
     },
     {
-        "chunk_id": 5,
+        "chunk_id": 60,
         "source": "sample.pdf",
         "page": 1,
         "text": "e QC workflow consists of five steps and is owned by QCPage.qml:\nStep\nPage\n1\nQCModulePage.qml\n2\nQCMaterialPage.qml\n3\nQCRunPage.qml\n4\nQCResultPage.qml\n5\nQCReportPage.qml\nQC Module navigation fix\nThe QC Module page has a GO TO HOME button. QCModulePage.qml emits backPage(). QCPage.qml must forward that\nsignal, and Main.qml must handle QCPage.onBackPage by calling window.openPage(nav.home, 0). The key discovery was\nthat Main.qml loads QCPage for nav.qc, not QCModulePage directly, so wiring only QCM"
     },
     {
-        "chunk_id": 6,
+        "chunk_id": 61,
         "source": "sample.pdf",
         "page": 1,
         "text": "y discovery was\nthat Main.qml loads QCPage for nav.qc, not QCModulePage directly, so wiring only QCModulePage was insufficient.\nExpected flow: QCModulePage.backPage() → QCPage.backPage() → Main.qml → window.openPage(nav.home, 0).\n4. QC Layout Changes Already Made\n• QCModulePage: reduced page width, card spacing, header/status badge sizes, footer button widths, and ComboBox padding.\n• QCModulePage: vertical scrollbar was changed to an overlay anchored to the far-right edge.\n• QCMaterialPage: comp"
     },
     {
-        "chunk_id": 7,
+        "chunk_id": 62,
         "source": "sample.pdf",
         "page": 1,
         "text": " vertical scrollbar was changed to an overlay anchored to the far-right edge.\n• QCMaterialPage: compacted stepper, scanner area, cards, footer, and moved scrollbar to the right edge.\n• QCReportPage: compacted report cards, removed large fixed minimum widths, reduced footer sizing, and moved scrollbar to\nthe right edge.\n• UVPage: compacted header, UV ring, status cards, footer, and added a far-right overlay scrollbar.\n5. Settings Page – Main Issue\n"
     },
     {
-        "chunk_id": 8,
+        "chunk_id": 63,
         "source": "sample.pdf",
         "page": 2,
         "text": "The Settings page has six sections/tabs: General, Assay & Test, Instrument, User Management, Alerts, Data & LIS.\n• Initially, the top SETTINGS heading consumed too much vertical space.\n• The tab boxes (General, Assay & Test, Instrument, etc.) looked overlapped/nested and needed a single professional tab\ncontainer.\n• The page was repeatedly adjusted for the 218 mm × 136 mm display.\n• A more important runtime behavior was then identified: when Settings opens, the General content initially appears "
     },
     {
-        "chunk_id": 9,
+        "chunk_id": 64,
         "source": "sample.pdf",
         "page": 2,
         "text": "nt runtime behavior was then identified: when Settings opens, the General content initially appears overlapped.\nIf the user switches to Assay & Test and then returns to General, the General content becomes correct.\n• This strongly indicates an initial QML layout/implicit-height calculation problem rather than incorrect General controls.\n6. SettingsCard / SettingsPage Root-Cause Investigation\nThe suspected root cause is the interaction between SettingsCard.qml's Loader sizing and the SettingsPage"
     },
     {
-        "chunk_id": 10,
+        "chunk_id": 65,
         "source": "sample.pdf",
         "page": 2,
         "text": "uspected root cause is the interaction between SettingsCard.qml's Loader sizing and the SettingsPage.qml\nStackLayout/ScrollView initial layout pass.\n• SettingsCard uses a Loader for each card's content.\n• The previous Loader participated in layout sizing in a way that could create an incorrect first-pass height.\n• The card's implicitHeight was derived from the Loader height, while the Loader's size could depend on the parent layout.\n• Changing tabs forces QML to recalculate the geometry, which e"
     },
     {
-        "chunk_id": 11,
+        "chunk_id": 66,
         "source": "sample.pdf",
         "page": 2,
         "text": "e could depend on the parent layout.\n• Changing tabs forces QML to recalculate the geometry, which explains why the General page becomes correct afterward.\n• The recommended fix is to make SettingsCard's content Loader independently determine its implicit/preferred height, avoid a\nfill-height feedback loop, and make the tab ScrollViews fill the StackLayout viewport deterministically.\n7. Settings Files Involved\nFile\nPurpose\nSettingsPage.qml\nMain Settings page, tabs, StackLayout, page-level naviga"
     },
     {
-        "chunk_id": 12,
+        "chunk_id": 67,
         "source": "sample.pdf",
         "page": 2,
         "text": "iles Involved\nFile\nPurpose\nSettingsPage.qml\nMain Settings page, tabs, StackLayout, page-level navigation/actions.\nSettingsCard.qml\nReusable card container with Loader-backed content; most likely source of initial General overlap.\nSettingsTabBar.qml\nGeneral / Assay & Test / Instrument / User Management / Alerts / Data & LIS tabs.\nSettingsHeader.qml\nSETTINGS heading, subtitle and breadcrumb.\nMedicalTextField.qml\nMedical-instrument text field component.\nMedicalComboBox.qml\nMedical-instrument ComboB"
     },
     {
-        "chunk_id": 13,
+        "chunk_id": 68,
         "source": "sample.pdf",
         "page": 2,
         "text": "TextField.qml\nMedical-instrument text field component.\nMedicalComboBox.qml\nMedical-instrument ComboBox component.\nMedicalSlider.qml\nMedical-instrument slider component.\nMedicalToggle.qml\nMedical-instrument toggle component.\n8. Latest Settings Fix Attempt\nA v2 attempt was generated as two files:\n• SettingsCard_InitialLoad_Fixed_v2.qml – made Loader sizing deterministic and removed the problematic startup layout\nbehavior.\n• SettingsPage_InitialLoad_Fixed_v2.qml – stabilized StackLayout/ScrollView "
     },
     {
-        "chunk_id": 14,
+        "chunk_id": 69,
         "source": "sample.pdf",
         "page": 2,
         "text": "tartup layout\nbehavior.\n• SettingsPage_InitialLoad_Fixed_v2.qml – stabilized StackLayout/ScrollView sizing and removed the initial-tab workaround.\nThe user then reported: the project builds, but the Settings page does not open. Therefore, the v2 generated files should not\nbe assumed to be valid runtime replacements until the QML load error is identified.\n9. Important Debugging Lesson\nDo not continue adding layout hacks blindly. If a QML page builds but does not open, inspect the runtime output f"
     },
     {
-        "chunk_id": 15,
+        "chunk_id": 70,
         "source": "sample.pdf",
         "page": 2,
         "text": "ue adding layout hacks blindly. If a QML page builds but does not open, inspect the runtime output for\n\"QQmlApplicationEngine failed to load component\", \"Type ... unavailable\", \"Invalid property assignment\", or other\ncomponent-load errors. The next fix should preserve the known-working architecture and make the smallest component-level\nchange necessary.\n10. Known Earlier Build Error Pattern\nEarlier the project produced errors such as:\nQQmlApplicationEngine failed to load component\nMain.qml: Type"
     },
     {
-        "chunk_id": 16,
+        "chunk_id": 71,
         "source": "sample.pdf",
         "page": 2,
         "text": "r the project produced errors such as:\nQQmlApplicationEngine failed to load component\nMain.qml: Type AssayManagementPage unavailable\nAssayManagementPage.qml: Invalid property assignment: int expected\n"
     },
     {
-        "chunk_id": 17,
+        "chunk_id": 72,
         "source": "sample.pdf",
         "page": 3,
         "text": "There was also a warning about MedicalToggle.qml: a member named enabled overrides a base-object member. This warning\nwas not necessarily the cause of the page-load failure.\n11. Current User Workflow / Expectations\n• User prefers to work step-by-step and often says 'first give the ... code, then ...'.\n• When a page is being fixed, provide the complete updated code/file.\n• Do not change existing logic just to solve visual problems.\n• For navigation, use the application's existing nav/window.openP"
     },
     {
-        "chunk_id": 18,
+        "chunk_id": 73,
         "source": "sample.pdf",
         "page": 3,
         "text": "gic just to solve visual problems.\n• For navigation, use the application's existing nav/window.openPage architecture rather than inventing new navigation.\n• Always account for the 218 mm × 136 mm display when sizing pages.\n• If a scrollbar is needed, keep it on the far-right edge and visually separate from the content.\n• If a page is too large, reduce it slightly rather than making the UI cramped.\n12. Suggested Starting Prompt for the New Chat\nI am continuing my OPTIMUS Qt/QML medical-instrument"
     },
     {
-        "chunk_id": 19,
+        "chunk_id": 74,
         "source": "sample.pdf",
         "page": 3,
         "text": "\n12. Suggested Starting Prompt for the New Chat\nI am continuing my OPTIMUS Qt/QML medical-instrument UI project. The target display is 218 mm × 136 mm.\nAll pages must look professional, compact, user-friendly, and must fit without right-side clipping. Preserve\nexisting\nlogic/navigation unless explicitly requested. I am currently fixing SettingsPage.qml. When Settings opens\nfor the first\ntime, the General tab content overlaps; switching to Assay & Test and back makes General correct. We suspect\na"
     },
     {
-        "chunk_id": 20,
+        "chunk_id": 75,
         "source": "sample.pdf",
         "page": 3,
         "text": "General tab content overlaps; switching to Assay & Test and back makes General correct. We suspect\na first-pass\nimplicitHeight/Loader/StackLayout/ScrollView sizing issue, especially in SettingsCard.qml. A previous\nattempted fix built\nbut caused the Settings page not to open. Please inspect the current SettingsPage.qml and SettingsCard.qml\nfirst, identify\nthe exact QML runtime/load problem, then make the smallest safe fix and generate the complete updated files.\nDo not replace\nworking components "
     },
     {
-        "chunk_id": 21,
+        "chunk_id": 76,
         "source": "sample.pdf",
         "page": 3,
         "text": "ke the smallest safe fix and generate the complete updated files.\nDo not replace\nworking components or add unnecessary layout hacks.\nEnd of handoff. Use this document as project context when starting the next chat.\n"
