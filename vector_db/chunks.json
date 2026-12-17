@@ -454,5 +454,65 @@
         "source": "sample.pdf",
         "page": 3,
         "text": "ke the smallest safe fix and generate the complete updated files.\nDo not replace\nworking components or add unnecessary layout hacks.\nEnd of handoff. Use this document as project context when starting the next chat.\n"
+    },
+    {
+        "chunk_id": 77,
+        "source": "New_resume.pdf",
+        "page": 1,
+        "text": "NANDHU REJI\nSoftware Engineer | C/C++ | Qt/QML | Python\n# nandhureji61@gmail.com\n +91 7994378203\n+ Kottayam, Kerala, India\nï linkedin.com/in/nandhu-reji\n§ github.com/nandhureji1731\nProfessional Summary\nComputer Science Engineering graduate and Software Engineer at Ubio Biotechnology Systems with hands-on experience in C,\nC++, Qt/QML, and Python. Currently developing OPTIMUS, a medical diagnostic analyzer application, focusing on software\ndevelopment, instrument interfaces, application workflows"
+    },
+    {
+        "chunk_id": 78,
+        "source": "New_resume.pdf",
+        "page": 1,
+        "text": "analyzer application, focusing on software\ndevelopment, instrument interfaces, application workflows, and backend integration. Experienced in full-stack web development,\nAI/ML projects, and software debugging, with a focus on building reliable software solutions.\nEducation\nB.Tech in Computer Science Engineering\n2022 – 2026\nCollege of Engineering Poonjar, Kerala, India\nTechnical Skills\n• Programming Languages: C, C++, Python, Java, JavaScript\n• UI & Frontend: Qt 6, QML, Qt Quick, HTML, CSS, React"
+    },
+    {
+        "chunk_id": 79,
+        "source": "New_resume.pdf",
+        "page": 1,
+        "text": "g Languages: C, C++, Python, Java, JavaScript\n• UI & Frontend: Qt 6, QML, Qt Quick, HTML, CSS, React.js, Responsive UI Design\n• Backend Development: C, Django, Flask, REST APIs\n• Databases: SQLite, MySQL, MongoDB\n• AI/ML: TensorFlow, Scikit-learn, U-Net, CNN, NumPy, Pandas\n• Developer Tools: Git, GitHub, CMake, VS Code, Qt Creator\n• Core CS: Data Structures & Algorithms, OOP, Operating Systems, Computer Networks, DBMS\n• Software Engineering: SDLC, Debugging, Software Testing Basics, Agile Method"
+    },
+    {
+        "chunk_id": 80,
+        "source": "New_resume.pdf",
+        "page": 1,
+        "text": "mputer Networks, DBMS\n• Software Engineering: SDLC, Debugging, Software Testing Basics, Agile Methodologies\n• Soft Skills: Problem Solving, Leadership, Team Collaboration, Communication\nProfessional Experience\nUbio Biotechnology Systems Pvt. Ltd.\nSoftware Engineer\nNov 2026 – Present\n• Developing and maintaining OPTIMUS, a Qt 6/QML-based desktop application for a medical diagnostic analyzer.\n• Implementing instrument interfaces, application workflows, and backend integration using C/C++ and Qt/QM"
+    },
+    {
+        "chunk_id": 81,
+        "source": "New_resume.pdf",
+        "page": 1,
+        "text": "ementing instrument interfaces, application workflows, and backend integration using C/C++ and Qt/QML.\n• Developing reusable software components and debugging application issues to improve maintainability and software reliability.\n• Integrating application interfaces with instrument operations and local database functionality.\nSoftware Trainee (Internship)\nJul 2026 – Nov 2026\n• Developed instrument interfaces, navigation, and reusable UI components using Qt Quick and QML.\n• Integrated QML interf"
+    },
+    {
+        "chunk_id": 82,
+        "source": "New_resume.pdf",
+        "page": 1,
+        "text": "t interfaces, navigation, and reusable UI components using Qt Quick and QML.\n• Integrated QML interfaces with C backend functionality to support application logic.\n• Worked with SQLite for local data management, user authentication, and application workflows.\nInfosys Springboard – AI/ML Intern\nSep 2025 – Nov 2025\n• Worked on an AI/ML-based oil spill detection project using satellite imagery, Python, and TensorFlow.\n• Applied CNN and U-Net architectures with image preprocessing techniques for sat"
+    },
+    {
+        "chunk_id": 83,
+        "source": "New_resume.pdf",
+        "page": 1,
+        "text": "n, and TensorFlow.\n• Applied CNN and U-Net architectures with image preprocessing techniques for satellite image segmentation.\nProjects\nOil Spill Detection Using Deep Learning\nAI/ML Project\n• Developed a satellite image-based oil spill detection solution using CNN and U-Net architectures.\n• Worked on image preprocessing, segmentation, model validation, and optimization.\n• Technologies: Python, TensorFlow, CNN, U-Net, NumPy, Pandas\nWeb-Based Smart Distribution Transformer Condition Monitoring and"
+    },
+    {
+        "chunk_id": 84,
+        "source": "New_resume.pdf",
+        "page": 1,
+        "text": "sorFlow, CNN, U-Net, NumPy, Pandas\nWeb-Based Smart Distribution Transformer Condition Monitoring and Reporting System\nFinal Year Project\n• Developed a web-based platform to monitor simulated transformer conditions and visualize operating parameters.\n• Built an interactive dashboard for transformer status monitoring, condition tracking, and reporting.\n• Technologies: React.js, Python, Flask, MongoDB, REST APIs\nBus Budget Management System\nMini Project\n• Built a full-stack application for student "
+    },
+    {
+        "chunk_id": 85,
+        "source": "New_resume.pdf",
+        "page": 1,
+        "text": "B, REST APIs\nBus Budget Management System\nMini Project\n• Built a full-stack application for student bus pass approvals, fee management, and route tracking.\n• Implemented authentication, payment workflows, notifications, and Google Maps integration.\n• Technologies: React.js, Django, MySQL, Google Maps API\nLeadership & Organizations\nIEEE ComSoc Student Branch, College of Engineering Poonjar – Chair\n2025 – 2026\n• Led student activities, technical programs, workshops, and student initiatives.\n• Orga"
+    },
+    {
+        "chunk_id": 86,
+        "source": "New_resume.pdf",
+        "page": 1,
+        "text": "2025 – 2026\n• Led student activities, technical programs, workshops, and student initiatives.\n• Organized Synergy’25, an inter-college technical event involving approximately 140 participants, managing planning, team\ncoordination, and execution.\nIEEE ComSoc Kerala Chapter – Video Editor\n2025 – 2026\nCreated and edited video content for the Student Leadership Team.\nCollege of Engineering Poonjar Media Team – Co-Founder\n2024 – 2026\n"
     }
 ]

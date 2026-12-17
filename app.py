@@ -8,7 +8,7 @@ from ingestion import ingest_document
 from vector_store import add_documents, save_index, remove_document
 import pymupdf
 from threading import Lock
-
+from conversation_memory import prepare_memory
 
 app = Flask(__name__)
 
@@ -87,69 +87,216 @@ def get_documents():
         "documents": document_list
     }), 200
 
+# =========================================
+# CONVERSATIONAL CHAT API
+# =========================================
+
 @app.route("/api/chat", methods=["POST"])
 def chat():
 
-    data = request.get_json(silent=True)
-
-    if not isinstance(data, dict):
-
-        return jsonify({
-            "status": "error",
-            "message": "Invalid JSON request"
-        }), 400
-
-    question = data.get("question", "")
-
-    if not isinstance(question, str) or not question.strip():
-
-        return jsonify({
-            "status": "error",
-            "message": "Question cannot be empty"
-        }), 400
-
-    question = question.strip()
-
     try:
+
+        # Read request data
+
+        data = request.get_json(silent=True)
+
+
+        if not isinstance(data, dict):
+
+            return jsonify({
+
+                "status": "error",
+
+                "message": "Invalid JSON request."
+
+            }), 400
+
+
+        # Validate question
+
+        question = data.get("question")
+
+        if not isinstance(question, str):
+
+            return jsonify({
+
+                "status": "error",
+
+                "message": "Question must be a string."
+
+            }), 400
+
+
+        question = question.strip()
+
+
+        if not question:
+
+            return jsonify({
+
+                "status": "error",
+
+                "message": "Question cannot be empty."
+
+            }), 400
+
+
+        if len(question) > 4000:
+
+            return jsonify({
+
+                "status": "error",
+
+                "message": "Question is too long."
+
+            }), 400
+
+
+        # =================================
+        # CONVERSATION HISTORY
+        # =================================
+
+        history = data.get("history", [])
+
+
+        if not isinstance(history, list):
+
+            return jsonify({
+
+                "status": "error",
+
+                "message": "History must be a list."
+
+            }), 400
+
+
+        memory = prepare_memory(history)
+
+
+        print("\nIncoming chat request")
+
+        print(
+
+            "History messages:",
+
+            memory["message_count"]
+
+        )
+
+
+        # =================================
+        # VECTOR STORE SNAPSHOT
+        # =================================
 
         with store_lock:
 
             current_index = index
+
             current_chunks = chunks
 
+
+        # =================================
+        # CONVERSATIONAL RAG
+        # =================================
+
         answer, results = answer_question(
+
             question,
+
             current_index,
-            current_chunks
+
+            current_chunks,
+
+            history=memory["messages"]
+
         )
 
-        sources = []
 
-        for result in results:
+        # Handle known LLM failures
 
-            sources.append({
+        if answer in {
+
+            "Unable to generate an answer. Please try again.",
+
+            "The model did not generate a text response.",
+
+            "Answer generation cancelled by user."
+
+        }:
+
+            return jsonify({
+
+                "status": "error",
+
+                "message": answer
+
+            }), 502
+
+
+        # =================================
+        # PREPARE SOURCE REFERENCES
+        # =================================
+
+        sources = [
+
+            {
+
                 "chunk_id": result["chunk_id"],
+
                 "source": result["source"],
+
                 "page": result["page"],
-                "score": result["score"]
-            })
+
+                "score": float(result["score"])
+
+            }
+
+            for result in results
+
+        ]
+
+
+        # =================================
+        # RETURN RESPONSE
+        # =================================
 
         return jsonify({
+
             "status": "success",
+
             "question": question,
+
             "answer": answer,
-            "sources": sources
+
+            "sources": sources,
+
+            "memory": {
+
+                "enabled": memory["message_count"] > 0,
+
+                "messages_used": memory["message_count"],
+
+                "characters_used": memory["total_characters"]
+
+            }
+
         }), 200
 
-    except Exception:
 
-        app.logger.exception("RAG processing failed")
+    except Exception as error:
+
+        print("Chat API error:", error)
+
 
         return jsonify({
+
             "status": "error",
-            "message": "Unable to process your question"
+
+            "message": "Unable to process your question."
+
         }), 500
 
+        
 @app.route("/api/documents/<filename>", methods=["DELETE"])
 def delete_document(filename):
 

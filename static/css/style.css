@@ -1728,3 +1728,1579 @@ textarea:focus-visible {
         grid-template-columns: 1fr;
     }
 }
+/* =========================================
+   INTERACTIVE CHAT REFINEMENTS
+========================================= */
+
+.message-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 8px;
+
+}
+
+.message-header .message-label {
+
+    margin-bottom: 0;
+
+}
+
+.message-time {
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+    font-weight: 400;
+
+}
+
+.message.user .message-header {
+
+    justify-content: flex-end;
+
+}
+
+
+/* Improved message appearance */
+
+.message.assistant .message-content {
+
+    flex: 1;
+
+}
+
+.message.assistant .message-text {
+
+    color: var(--text-primary);
+
+    line-height: 1.85;
+
+}
+
+.message.user .message-text {
+
+    background: linear-gradient(
+
+        135deg,
+
+        #202538,
+
+        #1b2030
+
+    );
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+
+}
+
+
+/* Thinking status */
+
+.thinking-message {
+
+    animation: fadeUp 0.3s ease both;
+
+}
+
+.thinking-text {
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+
+    padding-bottom: 6px;
+
+}
+
+.typing-indicator {
+
+    padding: 12px 0;
+
+}
+
+
+/* =========================================
+   EXPANDABLE SOURCES
+========================================= */
+
+.sources-container {
+
+    margin-top: 18px;
+
+    padding: 13px;
+
+    background: rgba(255, 255, 255, 0.015);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+}
+
+.sources-title {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 0;
+
+    cursor: pointer;
+
+    color: var(--accent);
+
+    list-style: none;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+.sources-title::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.sources-title::after {
+
+    content: "+";
+
+    font-size: 18px;
+
+    font-weight: 400;
+
+    transition: transform 0.25s ease;
+
+}
+
+.sources-container[open] .sources-title::after {
+
+    transform: rotate(45deg);
+
+}
+
+.sources-container[open] .source-list {
+
+    animation: fadeUp 0.25s ease both;
+
+    margin-top: 10px;
+
+}
+
+.source-card {
+
+    background: var(--bg-secondary);
+
+    border-color: var(--border);
+
+}
+
+.source-meta {
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================
+   MESSAGE ACTION BUTTONS
+========================================= */
+
+.message-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 12px;
+
+}
+
+.message-action-btn {
+
+    padding: 7px 12px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 7px;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+
+    transition:
+
+        color 0.2s ease,
+
+        background 0.2s ease,
+
+        border-color 0.2s ease,
+
+        transform 0.2s ease;
+
+}
+
+.message-action-btn:hover {
+
+    background: var(--accent-glow);
+
+    color: var(--accent);
+
+    border-color: var(--border-hover);
+
+    transform: translateY(-1px);
+
+}
+
+.message-action-btn:active {
+
+    transform: scale(0.96);
+
+}
+
+
+/* =========================================
+   CHAT INPUT STATES
+========================================= */
+
+.send-btn:disabled {
+
+    opacity: 0.4;
+
+    background: var(--bg-hover);
+
+    color: var(--text-muted);
+
+    box-shadow: none;
+
+}
+
+.composer[aria-busy="true"] .input-container {
+
+    border-color: rgba(129, 140, 248, 0.3);
+
+}
+
+#questionInput {
+
+    overflow-y: auto;
+
+}
+
+
+/* =========================================
+   CHAT RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+    .message {
+
+        gap: 9px;
+
+    }
+
+    .message-avatar {
+
+        width: 30px;
+
+        height: 30px;
+
+        border-radius: 8px;
+
+    }
+
+    .message-text {
+
+        font-size: 13px;
+
+    }
+
+    .message.user .message-text {
+
+        padding: 11px 14px;
+
+    }
+
+    .sources-container {
+
+        padding: 10px;
+
+    }
+
+    .message-time {
+
+        font-size: 9px;
+
+    }
+
+}
+/* =========================================
+   DOCUMENT MANAGEMENT REFINEMENTS
+========================================= */
+
+.document-card {
+    position: relative;
+}
+
+.delete-btn {
+    opacity: 0.6;
+
+    transition:
+        opacity 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.document-card:hover .delete-btn,
+.delete-btn:focus-visible {
+    opacity: 1;
+}
+
+.delete-btn:hover:not(:disabled) {
+    color: var(--danger);
+    background: rgba(248, 113, 113, 0.12);
+    transform: scale(1.08);
+}
+
+.delete-btn:active:not(:disabled) {
+    transform: scale(0.9);
+}
+
+
+/* =========================================
+   UPLOAD STATES
+========================================= */
+
+.upload-zone.drag-over {
+    background: rgba(99, 102, 241, 0.15);
+
+    border-color: var(--accent);
+
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.15);
+
+    transform: scale(1.02);
+}
+
+.upload-zone.uploading {
+    opacity: 1;
+
+    cursor: progress;
+
+    background: rgba(99, 102, 241, 0.07);
+
+    border-color: var(--accent-primary);
+}
+
+.upload-zone.uploading strong {
+    color: var(--accent);
+}
+
+.upload-zone.uploading small {
+    max-width: 190px;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+.upload-icon.upload-spinner {
+    position: relative;
+
+    background: transparent;
+}
+
+.upload-icon.upload-spinner::before {
+    content: "";
+
+    width: 23px;
+    height: 23px;
+
+    border: 2px solid rgba(129, 140, 248, 0.2);
+
+    border-top-color: var(--accent);
+
+    border-radius: 50%;
+
+    animation: uploadSpin 0.8s linear infinite;
+}
+
+@keyframes uploadSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   PREMIUM CONFIRMATION DIALOG
+========================================= */
+
+.confirmation-dialog {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    width: min(420px, calc(100% - 32px));
+
+    max-height: calc(100% - 32px);
+
+    overflow-y: auto;
+
+    transform: translate(-50%, -50%);
+
+    padding: 28px;
+
+    background: #151925;
+
+    color: var(--text-primary);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(0, 0, 0, 0.2);
+}
+
+.confirmation-dialog[open] {
+    animation: dialogEntrance 0.25s ease both;
+}
+
+.confirmation-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+
+    backdrop-filter: blur(5px);
+}
+
+.dialog-icon {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+
+    place-items: center;
+
+    margin-bottom: 20px;
+
+    background: rgba(248, 113, 113, 0.12);
+
+    color: var(--danger);
+
+    border: 1px solid rgba(248, 113, 113, 0.2);
+
+    border-radius: 14px;
+
+    font-size: 25px;
+
+    font-weight: 600;
+}
+
+.confirmation-dialog h2 {
+    margin-bottom: 12px;
+
+    font-size: 21px;
+
+    font-weight: 650;
+
+    letter-spacing: -0.5px;
+}
+
+.confirmation-dialog p {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+.delete-document-name {
+    margin-top: 18px;
+
+    padding: 13px;
+
+    background: var(--bg-primary);
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    font-size: 12px;
+
+    color: var(--text-primary);
+
+    overflow-wrap: anywhere;
+}
+
+.dialog-warning {
+    margin-top: 15px;
+
+    color: var(--danger);
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+.dialog-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.dialog-cancel-btn,
+.dialog-delete-btn {
+    min-height: 40px;
+
+    padding: 10px 16px;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.dialog-cancel-btn {
+    color: var(--text-secondary);
+
+    background: var(--bg-hover);
+
+    border: 1px solid var(--border);
+}
+
+.dialog-cancel-btn:hover:not(:disabled) {
+    color: white;
+
+    background: #30364a;
+}
+
+.dialog-delete-btn {
+    background: #dc2626;
+
+    color: white;
+
+    border: 1px solid transparent;
+}
+
+.dialog-delete-btn:hover:not(:disabled) {
+    background: #b91c1c;
+
+    transform: translateY(-1px);
+}
+
+.dialog-delete-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.dialog-delete-btn:disabled {
+    cursor: progress;
+}
+
+@keyframes dialogEntrance {
+    from {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -47%)
+            scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+}
+
+
+/* =========================================
+   MOBILE DOCUMENT MANAGEMENT
+========================================= */
+
+@media (max-width: 768px) {
+
+    .delete-btn {
+        opacity: 1;
+
+        width: 32px;
+
+        height: 32px;
+    }
+
+    .confirmation-dialog {
+        padding: 22px;
+    }
+
+    .dialog-actions {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .upload-icon.upload-spinner::before {
+        animation: none;
+    }
+
+    .confirmation-dialog[open] {
+        animation: none;
+    }
+
+}
+/* =========================================
+   MARKDOWN — DESIGN SYSTEM
+========================================= */
+
+.message-text.markdown-content {
+
+    white-space: normal;
+
+    line-height: 1.85;
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+
+    animation: markdownEntrance 0.35s ease both;
+
+}
+
+.markdown-content > :first-child {
+    margin-top: 0;
+}
+
+.markdown-content > :last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+
+    color: var(--text-primary);
+
+    font-weight: 650;
+
+    line-height: 1.4;
+
+    margin-top: 24px;
+
+    margin-bottom: 12px;
+
+    letter-spacing: -0.3px;
+
+}
+
+.markdown-content h1 {
+    font-size: 26px;
+}
+
+.markdown-content h2 {
+
+    font-size: 21px;
+
+    padding-bottom: 9px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.markdown-content h3 {
+    font-size: 17px;
+}
+
+.markdown-content h4 {
+    font-size: 15px;
+}
+
+.markdown-content h5,
+.markdown-content h6 {
+    font-size: 14px;
+}
+
+
+/* =========================================
+   PARAGRAPHS AND EMPHASIS
+========================================= */
+
+.markdown-content p {
+
+    margin: 12px 0;
+
+    color: var(--text-primary);
+
+}
+
+.markdown-content strong {
+
+    font-weight: 650;
+
+    color: #ffffff;
+
+}
+
+.markdown-content em {
+
+    color: var(--text-secondary);
+
+}
+
+.markdown-content del {
+
+    color: var(--text-muted);
+
+}
+
+
+/* =========================================
+   LISTS
+========================================= */
+
+.markdown-content ul,
+.markdown-content ol {
+
+    padding-left: 24px;
+
+    margin: 14px 0;
+
+}
+
+.markdown-content li {
+
+    padding-left: 3px;
+
+    margin: 7px 0;
+
+    line-height: 1.8;
+
+}
+
+.markdown-content li::marker {
+
+    color: var(--accent);
+
+}
+
+.markdown-content li > p {
+
+    margin: 5px 0;
+
+}
+
+.markdown-content li ul,
+.markdown-content li ol {
+
+    margin: 6px 0;
+
+}
+
+
+/* =========================================
+   INLINE CODE
+========================================= */
+
+.markdown-content :not(pre) > code {
+
+    padding: 3px 7px;
+
+    margin: 0 2px;
+
+    background: rgba(129, 140, 248, 0.1);
+
+    border: 1px solid rgba(129, 140, 248, 0.15);
+
+    border-radius: 5px;
+
+    color: #c4b5fd;
+
+    font-family: "Consolas", "Courier New", monospace;
+
+    font-size: 0.88em;
+
+}
+
+
+/* =========================================
+   PROFESSIONAL CODE BLOCK
+========================================= */
+
+.code-block-wrapper {
+
+    margin: 18px 0;
+
+    background: #0d1117;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    animation: fadeUp 0.3s ease both;
+
+}
+
+.code-block-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 10px 15px;
+
+    background: #161b22;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.code-language {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    text-transform: capitalize;
+
+}
+
+.code-copy-btn {
+
+    padding: 5px 10px;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    border: 1px solid var(--border);
+
+    border-radius: 6px;
+
+    font-size: 11px;
+
+    transition:
+
+        color 0.2s ease,
+
+        background 0.2s ease,
+
+        border-color 0.2s ease;
+
+}
+
+.code-copy-btn:hover {
+
+    background: var(--accent-glow);
+
+    border-color: var(--border-hover);
+
+    color: var(--accent);
+
+}
+
+.code-block-wrapper pre {
+
+    padding: 18px;
+
+    margin: 0;
+
+    background: #0d1117;
+
+    overflow-x: auto;
+
+    white-space: pre;
+
+    line-height: 1.7;
+
+    tab-size: 4;
+
+}
+
+.code-block-wrapper code {
+
+    padding: 0;
+
+    background: transparent;
+
+    font-family: "Consolas", "Courier New", monospace;
+
+    font-size: 12px;
+
+    white-space: pre;
+
+}
+
+
+/* =========================================
+   RESPONSIVE DATA TABLES
+========================================= */
+
+.markdown-table-wrapper {
+
+    width: 100%;
+
+    margin: 20px 0;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+}
+
+.markdown-content table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+    text-align: left;
+
+}
+
+.markdown-content thead {
+
+    background: #202538;
+
+}
+
+.markdown-content th {
+
+    padding: 13px 15px;
+
+    color: var(--text-primary);
+
+    font-weight: 600;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.markdown-content td {
+
+    padding: 12px 15px;
+
+    color: var(--text-secondary);
+
+    border-bottom: 1px solid var(--border);
+
+    vertical-align: top;
+
+}
+
+.markdown-content tbody tr:nth-child(even) {
+
+    background: rgba(255, 255, 255, 0.025);
+
+}
+
+.markdown-content tbody tr:hover {
+
+    background: var(--accent-glow);
+
+}
+
+.markdown-content tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+/* =========================================
+   BLOCKQUOTES
+========================================= */
+
+.markdown-content blockquote {
+
+    margin: 18px 0;
+
+    padding: 12px 18px;
+
+    background: var(--accent-glow);
+
+    border-left: 3px solid var(--accent);
+
+    border-radius: 0 8px 8px 0;
+
+    color: var(--text-secondary);
+
+}
+
+.markdown-content blockquote p {
+
+    margin: 5px 0;
+
+}
+
+
+/* =========================================
+   LINKS AND SEPARATORS
+========================================= */
+
+.markdown-content a {
+
+    color: var(--accent);
+
+    text-decoration: none;
+
+    border-bottom: 1px solid transparent;
+
+    transition: border-color 0.2s ease;
+
+}
+
+.markdown-content a:hover {
+
+    border-bottom-color: var(--accent);
+
+}
+
+.markdown-content hr {
+
+    margin: 25px 0;
+
+    border: none;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+/* =========================================
+   MARKDOWN ANIMATION
+========================================= */
+
+@keyframes markdownEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(6px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE MARKDOWN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .message-text.markdown-content {
+
+        font-size: 13px;
+
+    }
+
+    .markdown-content h1 {
+
+        font-size: 21px;
+
+    }
+
+    .markdown-content h2 {
+
+        font-size: 18px;
+
+    }
+
+    .markdown-content h3 {
+
+        font-size: 15px;
+
+    }
+
+    .markdown-content th,
+    .markdown-content td {
+
+        padding: 10px 12px;
+
+        font-size: 12px;
+
+    }
+
+    .code-block-wrapper pre {
+
+        padding: 12px;
+
+    }
+
+    .code-block-wrapper code {
+
+        font-size: 11px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .message-text.markdown-content,
+    .code-block-wrapper {
+
+        animation: none;
+
+    }
+
+}
+/* =========================================
+   CONVERSATION HISTORY
+========================================= */
+
+.conversation-section {
+
+    margin-top: 22px;
+
+    flex-shrink: 0;
+
+    min-height: 0;
+
+}
+
+.conversation-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    max-height: 180px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    padding: 2px 0 5px;
+
+}
+
+.empty-conversations {
+
+    padding: 12px 8px;
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+
+    text-align: center;
+
+}
+
+.conversation-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 40px;
+
+    padding: 6px 8px;
+
+    border: 1px solid transparent;
+
+    border-radius: 9px;
+
+    transition:
+
+        background 0.2s ease,
+
+        border-color 0.2s ease,
+
+        transform 0.2s ease;
+
+    animation: slideIn 0.25s ease both;
+
+}
+
+.conversation-card:hover {
+
+    background: var(--bg-hover);
+
+}
+
+.conversation-card.active {
+
+    background: var(--accent-glow);
+
+    border-color: var(--border-hover);
+
+}
+
+.conversation-open-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 3px 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    text-align: left;
+
+}
+
+.conversation-card.active .conversation-open-btn {
+
+    color: var(--text-primary);
+
+}
+
+.conversation-icon {
+
+    color: var(--accent);
+
+    font-size: 15px;
+
+    flex-shrink: 0;
+
+}
+
+.conversation-info {
+
+    min-width: 0;
+
+    flex: 1;
+
+}
+
+.conversation-name {
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+}
+
+.conversation-date {
+
+    margin-top: 4px;
+
+    color: var(--text-muted);
+
+    font-size: 9px;
+
+}
+
+.conversation-delete-btn {
+
+    width: 26px;
+
+    height: 26px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 6px;
+
+    color: var(--text-muted);
+
+    opacity: 0.6;
+
+    transition:
+
+        background 0.2s ease,
+
+        color 0.2s ease,
+
+        opacity 0.2s ease;
+
+}
+
+.conversation-card:hover .conversation-delete-btn,
+.conversation-delete-btn:focus-visible {
+
+    opacity: 1;
+
+}
+
+.conversation-delete-btn:hover {
+
+    background: rgba(248, 113, 113, 0.12);
+
+    color: var(--danger);
+
+}
+
+
+/* Maintain usable sidebar space */
+
+.sidebar {
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+}
+
+.documents-section {
+
+    min-height: 115px;
+
+}
+
+.sidebar-bottom {
+
+    flex-shrink: 0;
+
+}
+
+
+/* Short display optimization */
+
+@media (max-height: 850px) {
+
+    .conversation-section {
+
+        margin-top: 16px;
+
+    }
+
+    .conversation-list {
+
+        max-height: 120px;
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .conversation-delete-btn {
+
+        opacity: 1;
+
+        width: 30px;
+
+        height: 30px;
+
+    }
+
+}
+
+/* =========================================
+   CONVERSATION ACTIONS
+========================================= */
+
+.conversation-rename-btn {
+
+    width: 26px;
+    height: 26px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    font-size: 15px;
+
+    opacity: 0.5;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        opacity 0.2s ease;
+
+}
+
+.conversation-card:hover
+.conversation-rename-btn,
+
+.conversation-rename-btn:focus-visible {
+
+    opacity: 1;
+
+}
+
+.conversation-rename-btn:hover:not(:disabled) {
+
+    background: var(--accent-glow);
+
+    color: var(--accent);
+
+}
+
+
+/* Active conversation indicator */
+
+.conversation-card.active {
+
+    position: relative;
+
+    background: linear-gradient(
+
+        90deg,
+
+        rgba(99, 102, 241, 0.15),
+
+        rgba(99, 102, 241, 0.04)
+
+    );
+
+}
+
+.conversation-card.active::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 9px;
+
+    bottom: 9px;
+
+    width: 3px;
+
+    border-radius: 5px;
+
+    background: var(--accent);
+
+}
+
+
+/* Improved conversation list */
+
+.conversation-open-btn {
+
+    min-width: 0;
+
+}
+
+.conversation-name {
+
+    line-height: 1.5;
+
+}
+
+.conversation-card {
+
+    gap: 4px;
+
+}
+
+.conversation-icon {
+
+    margin-left: 3px;
+
+}
+
+
+/* Disabled interaction states */
+
+.conversation-card button:disabled {
+
+    cursor: not-allowed;
+
+    opacity: 0.4;
+
+}
+
+
+/* Responsive conversation controls */
+
+@media (max-width: 768px) {
+
+    .conversation-rename-btn {
+
+        opacity: 1;
+
+        width: 30px;
+
+        height: 30px;
+
+    }
+
+}

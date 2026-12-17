@@ -2,7 +2,10 @@
 <html lang="en">
 
 <head>
+   <!-- Syntax highlighting stylesheet -->
 
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css">
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -11,7 +14,10 @@
     <meta name="theme-color" content="#0b0d14">
 
     <title>RAG Studio | Intelligent Document Assistant</title>
-
+      <link rel="icon"
+      type="image/svg+xml"
+      href="{{ url_for('static', filename='favicon.svg') }}">
+      
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 
@@ -43,6 +49,30 @@
                 <span>+</span>
                 New conversation
             </button>
+
+            <!-- Conversation history -->
+
+<section class="conversation-section">
+
+    <div class="section-heading">
+
+        <h2>RECENT CONVERSATIONS</h2>
+
+        <span class="count-badge"
+              id="conversationCount">0</span>
+
+    </div>
+
+    <div class="conversation-list"
+         id="conversationList">
+
+        <div class="empty-conversations">
+            No conversations yet
+        </div>
+
+    </div>
+
+</section>
 
             <section class="sidebar-section">
 
@@ -342,7 +372,50 @@
         </main>
 
     </div>
+    <!-- Document deletion confirmation -->
 
+<dialog class="confirmation-dialog" id="deleteDialog"
+        aria-labelledby="deleteDialogTitle"
+        aria-describedby="deleteDocumentName">
+
+    <div class="dialog-icon">!</div>
+
+    <h2 id="deleteDialogTitle">Delete document?</h2>
+
+    <p>
+        This document and its indexed information will be
+        removed from your knowledge base.
+    </p>
+
+    <div class="delete-document-name"
+         id="deleteDocumentName">
+    </div>
+
+    <div class="dialog-warning">
+        This action cannot be undone from this application.
+    </div>
+
+    <div class="dialog-actions">
+
+        <button type="button"
+                class="dialog-cancel-btn"
+                id="cancelDeleteBtn">
+
+            Cancel
+
+        </button>
+
+        <button type="button"
+                class="dialog-delete-btn"
+                id="confirmDeleteBtn">
+
+            Delete document
+
+        </button>
+
+    </div>
+
+</dialog>
     <!-- Toast notifications -->
 
     <div class="toast-container"
@@ -351,6 +424,25 @@
          aria-live="polite">
 
     </div>
+    <!-- Markdown parser -->
+
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"
+        defer></script>
+
+
+<!-- HTML sanitization -->
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.0/dist/purify.min.js"
+        defer></script>
+
+
+<!-- Code syntax highlighting -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"
+        defer></script>
+
+   <script src="{{ url_for('static', filename='js/conversation.js') }}"
+        defer></script>     
 
     <script src="{{ url_for('static', filename='js/script.js') }}"
             defer></script>
