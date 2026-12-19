@@ -109,6 +109,8 @@ For a production hostname, configure DNS and bind the HTTPS port to the intended
 
 For free hosting with persistent storage, an Oracle Cloud Always Free Ampere A1 Linux VM can run this Compose profile if capacity is available in the account's home region. Select Always Free-eligible resources and start the app with an empty named volume. Oracle may reclaim idle compute instances, so plan for backups of any data you add on the host. [Oracle Always Free resource limits](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
 
+A public IP can also serve as `RAG_HOST` with a trusted IP-address certificate. Let's Encrypt's IP certificates require automatic renewal because they expire after roughly six days. Configure the renewal hook to copy the certificate and key into `RAG_TLS_DIR` as regular files and reload the proxy. Mounting only Certbot's symlink directory would leave the targets outside the container. [Let's Encrypt IP certificates](https://letsencrypt.org/2026/03/11/shorter-certs-certbot)
+
 ## Source-only GitHub release
 
 The release exporter includes this README, the app, deployment configuration, tests, and a synthetic screenshot. It reads an explicit allowlist and checks selected content for common key formats, PDF and SQLite signatures. The archive contains no Git history.

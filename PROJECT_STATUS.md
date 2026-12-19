@@ -49,12 +49,12 @@ The local environment uses Python 3.12.10 and google-genai 3.9.0. Existing appli
 
 - Added a Docker Compose profile with NGINX TLS termination, mandatory owner credentials, isolated Waitress loopback, and separate named storage. The standalone Compose client validated the configuration. The [x64 Linux workflow](https://github.com/nandhureji1731/PDF-RAG/actions/runs/50474459929) built the image, ran Python regressions in it, started the Compose stack and passed authenticated TLS and SSE checks.
 - Tested the HTTPS proxy profile with NGINX 1.31.11 and Waitress using a temporary certificate and synthetic data. The test verified certificate validation, HSTS, an HTTP 401 without credentials, trusted HTTPS forwarding and authenticated SSE delivery. The GitHub workflow repeats the Compose HTTPS test on Linux.
+- The [ARM64 Linux job](https://github.com/nandhureji1731/PDF-RAG/actions/runs/50474819859) passed the image build, container regression tests, Compose startup and authenticated HTTPS streaming.
 - Added a source-only release exporter. The archive includes README.md, application code, tests, deployment configuration, and a synthetic screenshot. It has no Git history, user PDFs, databases, FAISS index files, chunk metadata, or deployment secrets.
 - Published the isolated source tree to [codex/source-only-release](https://github.com/nandhureji1731/PDF-RAG/tree/codex/source-only-release). The source-only checkout has no parent from the original repository. The existing public main branch had seven document or index paths before this upload. Its visibility and history were left in place.
 
 ## Release work still open
 
-- Check ARM64 in GitHub Actions for the selected Oracle Cloud Always Free Ampere A1 platform.
-- Provision an Always Free VM after the user has a hosting account. Deployment will start with an empty named volume. Verify production HTTPS with the chosen DNS name and a trusted certificate. The local and CI HTTPS checks used test certificates.
+- Cloud hosting is deferred at the owner's request. A future deployment will start with an empty named volume. Public HTTPS on a production host remains unverified. The local and CI HTTPS checks used test certificates.
 - Keep the deployment single-owner unless multi-user authorization and tenant isolation are added and tested. Wider release validation would also need representative load, document layouts and labeled examples beyond the synthetic fixture.
 - The original branch and history still track private PDFs and index data. Publish only the source-only checkout and keep the old history separate from that branch.
