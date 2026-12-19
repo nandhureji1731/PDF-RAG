@@ -1,0 +1,62 @@
+name: RAG Studio checks
+
+on:
+  push:
+    branches: [main, codex/source-only-release]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: synthetic-test
+      RAG_OWNER_USERNAME: ci
+      RAG_OWNER_PASSWORD: synthetic-ci-password
+      RAG_HOST: localhost
+      RAG_HTTPS_PORT: '8443'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify the browser stream parser
+        run: node --test tests/stream.test.cjs
+      - name: Generate a temporary certificate for localhost
+        run: |
+          RAG_TLS_DIR="$RUNNER_TEMP/rag-tls"
+          mkdir -p "$RAG_TLS_DIR"
+          echo "RAG_TLS_DIR=$RAG_TLS_DIR" >> "$GITHUB_ENV"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost \
+            -addext subjectAltName=DNS:localhost \
+            -keyout "$RAG_TLS_DIR/privkey.pem" -out "$RAG_TLS_DIR/fullchain.pem"
+      - name: Build the Linux image
+        run: docker compose build app
+      - name: Run Python regression tests in the image
+        run: >-
+          docker run --rm
+          --mount type=bind,source="${{ github.workspace }}/tests",target=/app/tests,readonly
+          rag-studio:local python -m unittest discover -s tests
+      - name: Start the HTTPS stack
+        run: docker compose up -d --wait
+      - name: Verify TLS, owner authentication, and streaming
+        run: |
+          cert="$RAG_TLS_DIR/fullchain.pem"
+          base=https://localhost:8443
+          curl --fail --cacert "$cert" "$base/healthz"
+          code=$(curl --silent --cacert "$cert" -o /dev/null --write-out '%{http_code}' "$base/api/conversations")
+          test "$code" = 401
+          curl --fail --cacert "$cert" --user "$RAG_OWNER_USERNAME:$RAG_OWNER_PASSWORD" \
+            -H "Origin: $base" -H 'Content-Type: application/json' \
+            --data '{"question":"Synthetic fixture question"}' "$base/api/chat/stream" > "$RUNNER_TEMP/events"
+          grep -q '^event: done' "$RUNNER_TEMP/events"
+      - name: Show container diagnostics
+        if: failure()
+        run: docker compose logs
+      - name: Remove temporary containers and volumes
+        if: always()
+        run: docker compose down -v

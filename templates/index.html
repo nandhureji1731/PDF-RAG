@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <!-- Syntax highlighting stylesheet -->
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b0d14">
+
+    <title>RAG Studio | Intelligent Document Assistant</title>
+      <link rel="icon"
+      type="image/svg+xml"
+      href="{{ url_for('static', filename='favicon.svg') }}">
+      
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-logo">R</div>
+
+                <div class="brand-text">
+
+                    <h1>RAG Studio</h1>
+
+                    <span>Intelligent workspace</span>
+
+                </div>
+
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">
+                <span>+</span>
+                New conversation
+            </button>
+
+            <!-- Conversation history -->
+
+<section class="conversation-section">
+
+    <div class="section-heading">
+
+        <h2>RECENT CONVERSATIONS</h2>
+
+        <span class="count-badge"
+              id="conversationCount">0</span>
+
+    </div>
+
+    <input class="conversation-search" id="conversationSearch" type="search"
+           aria-label="Search conversations" placeholder="Search conversations">
+
+    <div class="conversation-list"
+         id="conversationList">
+
+        <div class="empty-conversations">
+            No conversations yet
+        </div>
+
+    </div>
+
+</section>
+
+            <section class="sidebar-section">
+
+                <div class="section-heading">
+
+                    <h2>KNOWLEDGE BASE</h2>
+
+                </div>
+
+                <button class="upload-zone" id="uploadBtn">
+
+                    <span class="upload-icon">↑</span>
+
+                    <strong>Upload document</strong>
+
+                    <small>PDF files only · Up to 10 MB</small>
+
+                </button>
+
+                <input type="file"
+                       id="fileInput"
+                       accept=".pdf,application/pdf"
+                       hidden>
+
+            </section>
+
+            <section class="documents-section">
+
+                <div class="section-heading">
+
+                    <h2>YOUR DOCUMENTS</h2>
+
+                    <span class="count-badge"
+                          id="documentCount">0</span>
+
+                </div>
+
+                <div class="document-list"
+                     id="documentList">
+
+                    <div class="empty-documents">
+                        Loading documents...
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="sidebar-bottom">
+
+                <div class="stats-card">
+
+                    <div class="stats-title">
+                        Knowledge statistics
+                    </div>
+
+                    <div class="stat-row">
+
+                        <span>Documents</span>
+
+                        <strong id="totalDocuments">—</strong>
+
+                    </div>
+
+                    <div class="stat-row">
+
+                        <span>Vectors</span>
+
+                        <strong id="totalVectors">—</strong>
+
+                    </div>
+
+                    <div class="stat-row">
+
+                        <span>Dimensions</span>
+
+                        <strong>384</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="sidebar-footer">
+
+                    <div class="status-dot"
+                         id="sidebarStatusDot"></div>
+
+                    <span id="sidebarStatus">
+                        Connecting...
+                    </span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- Main workspace -->
+
+        <main class="workspace">
+
+            <!-- Header -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="icon-btn menu-btn"
+                            id="sidebarToggle"
+                            aria-label="Toggle sidebar"
+                            aria-controls="sidebar"
+                            aria-expanded="true">
+
+                        ☰
+
+                    </button>
+
+                    <div class="workspace-title">
+
+                        <h2>AI Workspace</h2>
+
+                        <span>Document intelligence</span>
+
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="server-badge"
+                         id="serverBadge">
+
+                        <span class="status-dot"></span>
+
+                        <span id="serverStatus">
+                            Connecting...
+                        </span>
+
+                    </div>
+
+                    <div class="model-badge">
+                        Gemini AI
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Chat area -->
+
+            <section class="chat-container"
+                     id="chatContainer">
+
+                <!-- Welcome screen -->
+
+                <div class="welcome-screen"
+                     id="welcomeScreen">
+
+                    <div class="hero-logo">
+
+                        <span>R</span>
+
+                    </div>
+
+                    <div class="hero-badge">
+                        RETRIEVAL-AUGMENTED GENERATION
+                    </div>
+
+                    <h1>
+
+                        Your documents.
+
+                        <span>Intelligent answers.</span>
+
+                    </h1>
+
+                    <p>
+
+                        Discover insights, ask questions and
+                        explore your knowledge base with
+                        AI-powered document intelligence.
+
+                    </p>
+
+                    <div class="suggestion-grid">
+
+                        <button class="suggestion-card"
+                                data-prompt="Summarize the available documents.">
+
+                            <span class="suggestion-icon">▤</span>
+
+                            <strong>Summarize documents</strong>
+
+                            <small>
+                                Get a concise overview
+                            </small>
+
+                        </button>
+
+                        <button class="suggestion-card"
+                                data-prompt="What are the key insights in my documents?">
+
+                            <span class="suggestion-icon">✦</span>
+
+                            <strong>Discover insights</strong>
+
+                            <small>
+                                Explore important information
+                            </small>
+
+                        </button>
+
+                        <button class="suggestion-card"
+                                data-prompt="What technical information is available in my documents?">
+
+                            <span class="suggestion-icon">⌘</span>
+
+                            <strong>Technical analysis</strong>
+
+                            <small>
+                                Explore technical details
+                            </small>
+
+                        </button>
+
+                        <button class="suggestion-card"
+                                data-prompt="What topics can I ask about?">
+
+                            <span class="suggestion-icon">?</span>
+
+                            <strong>Explore knowledge</strong>
+
+                            <small>
+                                Find relevant topics
+                            </small>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Dynamic messages -->
+
+                <div class="messages-container"
+                     id="messagesContainer"
+                     role="log"
+                     aria-live="polite">
+
+                </div>
+
+            </section>
+
+            <!-- Chat input -->
+
+            <footer class="composer-section">
+
+                <form class="composer"
+                      id="chatForm">
+
+                    <div class="input-container">
+
+                        <textarea
+                            id="questionInput"
+                            rows="1"
+                            aria-label="Ask about your documents"
+                            placeholder="Ask anything about your documents..."
+                            required></textarea>
+
+                        <button type="submit"
+                                class="send-btn"
+                                id="sendBtn"
+                                aria-label="Send message">
+
+                            ↑
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div class="composer-footer">
+                    <button type="button" class="message-action-btn" id="retryAnswerBtn" hidden>
+                        Retry answer
+                    </button>
+
+                    <span>
+                        Powered by Gemini · FAISS · RAG
+                    </span>
+
+                    <span>
+                        Verify important AI-generated information.
+                    </span>
+
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+    <!-- Document deletion confirmation -->
+
+<dialog class="confirmation-dialog" id="deleteDialog"
+        aria-labelledby="deleteDialogTitle"
+        aria-describedby="deleteDocumentName">
+
+    <div class="dialog-icon">!</div>
+
+    <h2 id="deleteDialogTitle">Delete document?</h2>
+
+    <p>
+        This document and its indexed information will be
+        removed from your knowledge base.
+    </p>
+
+    <div class="delete-document-name"
+         id="deleteDocumentName">
+    </div>
+
+    <div class="dialog-warning">
+        This action cannot be undone from this application.
+    </div>
+
+    <div class="dialog-actions">
+
+        <button type="button"
+                class="dialog-cancel-btn"
+                id="cancelDeleteBtn">
+
+            Cancel
+
+        </button>
+
+        <button type="button"
+                class="dialog-delete-btn"
+                id="confirmDeleteBtn">
+
+            Delete document
+
+        </button>
+
+    </div>
+
+</dialog>
+    <dialog class="confirmation-dialog" id="conversationDialog" aria-labelledby="conversationDialogTitle">
+        <form method="dialog">
+            <h2 id="conversationDialogTitle"></h2>
+            <p id="conversationDialogDescription"></p>
+            <label id="conversationRenameField">
+                Conversation title
+                <input class="conversation-search" id="conversationRenameInput" maxlength="100">
+            </label>
+            <div class="dialog-actions">
+                <button class="dialog-cancel-btn" value="cancel" formnovalidate>Cancel</button>
+                <button class="dialog-delete-btn" id="conversationDialogSubmit" value="confirm"></button>
+            </div>
+        </form>
+    </dialog>
+    <!-- Toast notifications -->
+
+    <div class="toast-container"
+         id="toastContainer"
+         role="status"
+         aria-live="polite">
+
+    </div>
+    <!-- Markdown parser -->
+
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"
+        defer></script>
+
+
+<!-- HTML sanitization -->
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.0/dist/purify.min.js"
+        defer></script>
+
+
+<!-- Code syntax highlighting -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"
+        defer></script>
+
+   <script src="{{ url_for('static', filename='js/conversation.js') }}"
+        defer></script>
+
+<script src="{{ url_for('static', filename='js/conversation_api.js') }}"
+        defer></script>
+ <script src="{{ url_for('static', filename='js/conversation_store.js') }}"
+        defer></script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"
+        defer></script>
+<script src="{{ url_for('static', filename='js/conversation_migration.js') }}"
+        defer></script>
+
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+services:
+  app:
+    build: .
+    image: rag-studio:local
+    command:
+      - waitress-serve
+      - --listen=127.0.0.1:8000
+      - --threads=4
+      - --channel-timeout=180
+      - --trusted-proxy=127.0.0.1
+      - --trusted-proxy-headers=x-forwarded-proto
+      - app:app
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY}
+      RAG_OWNER_USERNAME: ${RAG_OWNER_USERNAME:?Set RAG_OWNER_USERNAME}
+      RAG_OWNER_PASSWORD: ${RAG_OWNER_PASSWORD:?Set RAG_OWNER_PASSWORD}
+      RAG_TRUSTED_HOSTS: 127.0.0.1,${RAG_HOST:?Set RAG_HOST}
+    ports:
+      - "${RAG_HTTPS_BIND:-127.0.0.1}:${RAG_HTTPS_PORT:-8443}:443"
+    volumes:
+      - workspace:/storage
+    restart: unless-stopped
+
+  proxy:
+    image: nginx:1.31.11-alpine
+    network_mode: service:app
+    depends_on:
+      app:
+        condition: service_healthy
+        restart: true
+    volumes:
+      - ./deploy/nginx-https.conf:/etc/nginx/nginx.conf:ro
+      - type: bind
+        source: ${RAG_TLS_DIR:?Set RAG_TLS_DIR}
+        target: /run/rag-tls
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+
+volumes:
+  workspace:
