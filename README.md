@@ -107,6 +107,8 @@ docker compose --env-file /path/to/rag-deploy.env up --build --wait -d
 
 For a production hostname, configure DNS and bind the HTTPS port to the intended interface. Keep TLS keys and the environment file restricted to the deployment host. The certificate must match `RAG_HOST`. Forward traffic only to the HTTPS port. After certificate renewal, restart the proxy to load the new certificate. [NGINX HTTPS documentation](https://nginx.org/en/docs/http/configuring_https_servers.html)
 
+For free hosting with persistent storage, an Oracle Cloud Always Free Ampere A1 Linux VM can run this Compose profile if capacity is available in the account's home region. Select Always Free-eligible resources and start the app with an empty named volume. Oracle may reclaim idle compute instances, so plan for backups of any data you add on the host. [Oracle Always Free resource limits](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+
 ## Source-only GitHub release
 
 The release exporter includes this README, the app, deployment configuration, tests, and a synthetic screenshot. It reads an explicit allowlist and checks selected content for common key formats, PDF and SQLite signatures. The archive contains no Git history.
